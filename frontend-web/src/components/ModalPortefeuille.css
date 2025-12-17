@@ -1,0 +1,397 @@
+/* === MODAL PORTEFEUILLE === */
+
+.modal-portefeuille-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-portefeuille-content {
+  background: linear-gradient(135deg, #1C1C1C 0%, #252525 100%);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid #3A3A3A;
+}
+
+/* === HEADER === */
+.modal-portefeuille-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid #3A3A3A;
+}
+
+.modal-portefeuille-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-portefeuille-close {
+  background: transparent;
+  border: none;
+  color: #B0B0B0;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.modal-portefeuille-close:hover {
+  background: #2A2A2A;
+  color: #FFFFFF;
+}
+
+/* === LOADING === */
+.modal-portefeuille-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  gap: 16px;
+}
+
+.modal-portefeuille-loading p {
+  font-size: 16px;
+  color: #B0B0B0;
+  margin: 0;
+}
+
+.spinner-large {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #3A3A3A;
+  border-top-color: #00BFFF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-small {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #3A3A3A;
+  border-top-color: #00BFFF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* === SCROLL CONTENT === */
+.modal-portefeuille-scroll {
+  overflow-y: auto;
+  padding: 24px;
+  flex: 1;
+}
+
+.modal-portefeuille-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-portefeuille-scroll::-webkit-scrollbar-track {
+  background: #1C1C1C;
+}
+
+.modal-portefeuille-scroll::-webkit-scrollbar-thumb {
+  background: #3A3A3A;
+  border-radius: 4px;
+}
+
+.modal-portefeuille-scroll::-webkit-scrollbar-thumb:hover {
+  background: #4A4A4A;
+}
+
+/* === BALANCE CARD === */
+.portefeuille-balance-card {
+  background: linear-gradient(135deg, #2A2A2A 0%, #252525 100%);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid #3A3A3A;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.portefeuille-balance-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #1C1C1C 0%, #202020 100%);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #333;
+}
+
+.portefeuille-balance-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.portefeuille-balance-label {
+  font-size: 14px;
+  color: #808080;
+  font-weight: 500;
+}
+
+.portefeuille-balance-amount {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.portefeuille-balance-amount.available {
+  color: #28a745;
+  text-shadow: 0 2px 8px rgba(40, 167, 69, 0.4);
+}
+
+.portefeuille-balance-amount.pending {
+  color: #FFC107;
+  text-shadow: 0 2px 8px rgba(255, 193, 7, 0.4);
+}
+
+.portefeuille-balance-divider {
+  width: 1px;
+  height: 60px;
+  background: #3A3A3A;
+  margin: 0 20px;
+}
+
+/* === WITHDRAW BUTTON === */
+.portefeuille-withdraw-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(40, 167, 69, 0.3);
+  margin-bottom: 16px;
+}
+
+.portefeuille-withdraw-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(40, 167, 69, 0.5);
+}
+
+.portefeuille-balance-info {
+  font-size: 14px;
+  color: #808080;
+  text-align: center;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* === HISTORY BUTTON === */
+.portefeuille-history-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #2A2A2A 0%, #252525 100%);
+  border: 1px solid #3A3A3A;
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #00BFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.portefeuille-history-button:hover {
+  border-color: #00BFFF;
+  box-shadow: 0 4px 16px rgba(0, 191, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.portefeuille-history-button span {
+  flex: 1;
+  margin: 0 12px;
+}
+
+/* === WITHDRAWAL HISTORY === */
+.portefeuille-withdrawal-history {
+  background: linear-gradient(135deg, #2A2A2A 0%, #252525 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #3A3A3A;
+}
+
+.portefeuille-history-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 16px 0;
+}
+
+.portefeuille-history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #3A3A3A;
+}
+
+.portefeuille-history-item:last-child {
+  border-bottom: none;
+}
+
+.portefeuille-history-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.portefeuille-history-amount {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.portefeuille-history-date {
+  font-size: 13px;
+  color: #808080;
+}
+
+.portefeuille-history-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #3A3A3A;
+  color: #B0B0B0;
+}
+
+.portefeuille-history-status.status-paid,
+.portefeuille-history-status.status-approved {
+  background: rgba(40, 167, 69, 0.2);
+  color: #28a745;
+}
+
+.portefeuille-history-status.status-pending {
+  background: rgba(255, 193, 7, 0.2);
+  color: #FFC107;
+}
+
+.portefeuille-history-status.status-refused {
+  background: rgba(220, 53, 69, 0.2);
+  color: #dc3545;
+}
+
+/* === CLOSE BUTTON === */
+.portefeuille-close-bottom-button {
+  width: 100%;
+  background: #2A2A2A;
+  border: 1px solid #3A3A3A;
+  border-radius: 12px;
+  padding: 16px;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.portefeuille-close-bottom-button:hover {
+  background: #333333;
+  border-color: #4A4A4A;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .modal-portefeuille-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-portefeuille-content {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .modal-portefeuille-header {
+    padding: 20px;
+  }
+
+  .modal-portefeuille-title {
+    font-size: 20px;
+  }
+
+  .modal-portefeuille-scroll {
+    padding: 20px;
+  }
+
+  .portefeuille-balance-amount {
+    font-size: 28px;
+  }
+
+  .portefeuille-balance-divider {
+    height: 50px;
+    margin: 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-portefeuille-title {
+    font-size: 18px;
+  }
+
+  .portefeuille-balance-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .portefeuille-balance-divider {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+  }
+
+  .portefeuille-balance-amount {
+    font-size: 24px;
+  }
+}

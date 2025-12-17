@@ -1,0 +1,430 @@
+/* === DON PAGE - VERSION WEB === */
+
+.don-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0F0F0F 0%, #1A1A1A 100%);
+  padding: 32px 20px 120px;
+}
+
+/* === INTRO CARD === */
+.don-intro-card {
+  background: linear-gradient(135deg, #2A2A2A 0%, #252525 100%);
+  margin: 0 auto 32px;
+  max-width: 800px;
+  padding: 48px;
+  border-radius: 24px;
+  text-align: center;
+  border: 1px solid #3A3A3A;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.don-icon-container {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 24px;
+  background: linear-gradient(135deg, rgba(0, 191, 255, 0.2) 0%, rgba(0, 153, 204, 0.2) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.don-intro-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.5px;
+}
+
+.don-intro-text {
+  font-size: 16px;
+  color: #B0B0B0;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* === SECTIONS === */
+.don-section {
+  max-width: 800px;
+  margin: 0 auto 32px;
+  background: linear-gradient(135deg, #2A2A2A 0%, #252525 100%);
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid #3A3A3A;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.don-section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin: 0 0 24px 0;
+}
+
+/* === MONTANT DISPLAY === */
+.don-montant-display {
+  text-align: center;
+  padding: 32px;
+  background: linear-gradient(135deg, #1C1C1C 0%, #202020 100%);
+  border-radius: 16px;
+  margin-bottom: 24px;
+  border: 1px solid #333;
+}
+
+.don-montant-value {
+  font-size: 64px;
+  font-weight: 700;
+  color: #00BFFF;
+  margin-bottom: 8px;
+  line-height: 1;
+  text-shadow: 0 4px 16px rgba(0, 191, 255, 0.4);
+}
+
+.don-montant-label {
+  font-size: 16px;
+  color: #808080;
+  font-weight: 500;
+}
+
+/* === GAUGE / JAUGE === */
+.don-gauge-container {
+  margin: 24px 0 16px;
+}
+
+.don-gauge-background {
+  height: 8px;
+  background: #3A3A3A;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.don-gauge-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00BFFF 0%, #0099CC 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 12px rgba(0, 191, 255, 0.6);
+}
+
+/* === SLIDER === */
+.don-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #3A3A3A;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 16px 0;
+  cursor: pointer;
+}
+
+.don-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00BFFF 0%, #0099CC 100%);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 191, 255, 0.5);
+  border: 3px solid #1C1C1C;
+  transition: transform 0.2s ease;
+}
+
+.don-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.don-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00BFFF 0%, #0099CC 100%);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 191, 255, 0.5);
+  border: 3px solid #1C1C1C;
+  transition: transform 0.2s ease;
+}
+
+.don-slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+}
+
+.don-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+.don-slider-label-text {
+  font-size: 14px;
+  color: #808080;
+  font-weight: 500;
+}
+
+.don-limit-info {
+  font-size: 14px;
+  color: #808080;
+  font-style: italic;
+  text-align: center;
+  margin: 16px 0 0;
+}
+
+/* === TEXTAREA === */
+.don-textarea-container {
+  background: #1C1C1C;
+  border-radius: 12px;
+  border: 2px solid #3A3A3A;
+  padding: 16px;
+  transition: border-color 0.3s ease;
+}
+
+.don-textarea-container:focus-within {
+  border-color: #00BFFF;
+}
+
+.don-textarea {
+  width: 100%;
+  min-height: 100px;
+  font-size: 15px;
+  color: #FFFFFF;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.don-textarea::placeholder {
+  color: #808080;
+}
+
+/* === RECAP CARD === */
+.don-recap-card {
+  max-width: 800px;
+  margin: 0 auto 32px;
+  background: linear-gradient(135deg, #2A2A2A 0%, #252525 100%);
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #3A3A3A;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.don-recap-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.don-recap-label {
+  font-size: 15px;
+  color: #B0B0B0;
+}
+
+.don-recap-value {
+  font-size: 15px;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.don-separator {
+  height: 1px;
+  background: #3A3A3A;
+  margin: 16px 0;
+}
+
+.don-recap-total-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.don-recap-total-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #00BFFF;
+  text-shadow: 0 2px 8px rgba(0, 191, 255, 0.4);
+}
+
+/* === IMPACT CARD === */
+.don-impact-card {
+  max-width: 800px;
+  margin: 0 auto 32px;
+  background: linear-gradient(135deg, rgba(0, 191, 255, 0.1) 0%, rgba(0, 153, 204, 0.1) 100%);
+  padding: 32px;
+  border-radius: 16px;
+  border-left: 4px solid #00BFFF;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.don-impact-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 24px 0;
+}
+
+.don-impact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.don-impact-item:last-child {
+  margin-bottom: 0;
+}
+
+.don-impact-text {
+  font-size: 15px;
+  color: #E0E0E0;
+  flex: 1;
+}
+
+/* === FOOTER / BUTTON === */
+.don-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, #2A2A2A 0%, #252525 100%);
+  padding: 20px;
+  border-top: 1px solid #3A3A3A;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+}
+
+.don-button {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 32px;
+  background: linear-gradient(135deg, #00BFFF 0%, #0099CC 100%);
+  border: none;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(0, 191, 255, 0.4);
+}
+
+.don-button:hover:not(.don-button-disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 191, 255, 0.6);
+}
+
+.don-button:active:not(.don-button-disabled) {
+  transform: translateY(0);
+}
+
+.don-button-disabled {
+  background: linear-gradient(135deg, #4A4A4A 0%, #3A3A3A 100%);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.don-button-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.don-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .don-page {
+    padding: 20px 16px 100px;
+  }
+
+  .don-intro-card {
+    padding: 32px 24px;
+    margin-bottom: 24px;
+  }
+
+  .don-intro-title {
+    font-size: 26px;
+  }
+
+  .don-intro-text {
+    font-size: 15px;
+  }
+
+  .don-section {
+    padding: 24px 20px;
+    margin-bottom: 24px;
+  }
+
+  .don-montant-value {
+    font-size: 48px;
+  }
+
+  .don-section-title {
+    font-size: 18px;
+  }
+
+  .don-recap-total-value {
+    font-size: 20px;
+  }
+
+  .don-button {
+    font-size: 16px;
+    padding: 16px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .don-intro-card {
+    padding: 24px 16px;
+  }
+
+  .don-icon-container {
+    width: 80px;
+    height: 80px;
+  }
+
+  .don-intro-title {
+    font-size: 22px;
+  }
+
+  .don-montant-value {
+    font-size: 40px;
+  }
+
+  .don-section {
+    padding: 20px 16px;
+  }
+
+  .don-impact-card {
+    padding: 24px 20px;
+  }
+}

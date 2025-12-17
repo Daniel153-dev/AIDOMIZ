@@ -1,0 +1,9 @@
+# Fichiers d'environnement - NE JAMAIS COMMIT
+.env
+.env.local
+.env.*.local
+
+# Clés et secrets
+*.key
+*.pem
+stripe_config.py

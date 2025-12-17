@@ -1,0 +1,225 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║   📦 BACKUPS ET MIGRATION DE BASE DE DONNÉES - PRESTATION SERVICE            ║
+║                                                                               ║
+║   Date de création : 29 octobre 2025                                         ║
+║   Base de données  : PostgreSQL                                              ║
+║   Nom de la base   : prestation_service                                      ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+
+📂 CONTENU DU DOSSIER
+═══════════════════════════════════════════════════════════════════════════════
+
+1. ✅ prestation_service_full_dump_*.sql (126 KB)
+   → Dump complet : Structure + Données
+   → Utiliser pour migration complète
+
+2. ✅ prestation_service_schema_only_*.sql (87 KB)
+   → Structure uniquement : Tables, index, contraintes
+   → Utiliser pour créer une base vide
+
+3. ✅ prestation_service_data_only_*.sql (40 KB)
+   → Données uniquement : INSERT statements
+   → Utiliser pour importer les données
+
+4. ✅ README_MIGRATION.md (8.2 KB)
+   → Documentation complète
+   → Instructions détaillées de migration
+   → Exemples pour différents services (Heroku, AWS, etc.)
+
+5. ✅ migrate_database.sh (12 KB)
+   → Script interactif de migration
+   → Menu avec 9 options
+   → Automatise les tâches de backup/restore
+
+6. ✅ database_structure.txt (21 KB)
+   → Structure détaillée de la base
+   → Liste des tables et tailles
+   → Index et contraintes
+
+7. ✅ .env.database.example
+   → Exemples de configuration
+   → 10 environnements différents (Heroku, AWS, Railway, etc.)
+   → Paramètres de sécurité et performance
+
+
+🚀 DÉMARRAGE RAPIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  Option A : Utiliser le script interactif (RECOMMANDÉ)                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    cd database_backups
+    ./migrate_database.sh
+
+    Menu disponible :
+    1. Créer un backup complet
+    2. Créer un backup de structure
+    3. Créer un backup de données
+    4. Restaurer dans une nouvelle base locale
+    5. Migrer vers serveur distant
+    6. Migrer vers Heroku
+    7. Vérifier l'intégrité
+    8. Lister les backups
+    9. Nettoyer les anciens backups
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  Option B : Commandes manuelles                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    # Restaurer en local
+    psql -U postgres -c "CREATE DATABASE prestation_service_new;"
+    psql -U postgres -d prestation_service_new -f prestation_service_full_dump_*.sql
+
+    # Migrer vers serveur distant
+    psql -h serveur.com -U user -d prestation_service -f prestation_service_full_dump_*.sql
+
+
+📖 SCÉNARIOS D'UTILISATION
+═══════════════════════════════════════════════════════════════════════════════
+
+🔹 Scénario 1 : Cloner la base en local pour développement
+    ./migrate_database.sh
+    → Option 4 (Restaurer en local)
+    → Nom de la nouvelle base : prestation_service_dev
+
+🔹 Scénario 2 : Migrer vers production (Heroku)
+    ./migrate_database.sh
+    → Option 6 (Migrer vers Heroku)
+    → Nom de l'app : mon-app-production
+
+🔹 Scénario 3 : Migrer vers VPS distant
+    ./migrate_database.sh
+    → Option 5 (Migrer vers serveur distant)
+    → Host : 123.45.67.89
+    → Port : 5432
+    → User : postgres
+    → Database : prestation_service
+
+🔹 Scénario 4 : Créer un backup quotidien
+    ./migrate_database.sh
+    → Option 1 (Backup complet)
+    
+    Puis automatiser avec cron :
+    0 2 * * * cd /path/to/database_backups && ./migrate_database.sh auto-backup
+
+
+🔒 SÉCURITÉ
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️  IMPORTANT : Ces fichiers contiennent des données sensibles !
+
+✓ Ne JAMAIS commiter ces fichiers dans Git
+✓ Ajouter *.sql au .gitignore
+✓ Chiffrer les backups pour stockage long terme :
+  
+  # Chiffrer
+  gpg -c prestation_service_full_dump_*.sql
+  
+  # Déchiffrer
+  gpg prestation_service_full_dump_*.sql.gpg
+
+✓ Utiliser des mots de passe forts en production
+✓ Activer SSL pour connexions distantes
+✓ Limiter les accès par IP dans le firewall
+
+
+📊 INFORMATIONS SUR LA BASE
+═══════════════════════════════════════════════════════════════════════════════
+
+Base source    : prestation_service
+Serveur        : localhost:5432
+Utilisateur    : postgres
+Taille totale  : ~126 KB
+Format         : PostgreSQL SQL (Plain text)
+
+Tables principales :
+  • comptes_user              - Utilisateurs
+  • comptes_prestataireprofile - Profils prestataires
+  • prestations_prestation     - Services/Prestations
+  • reservations_reservation   - Réservations
+  • paiements_paiement         - Paiements
+  • notifications_notification - Notifications
+  • avis_avis                  - Avis/Évaluations
+  • comptes_produit            - Produits
+  • comptes_conversation       - Conversations
+  • comptes_message            - Messages
+  • comptes_booking            - Réservations booking
+
+
+🔧 MAINTENANCE
+═══════════════════════════════════════════════════════════════════════════════
+
+# Vérifier l'intégrité de la base
+./migrate_database.sh → Option 7
+
+# Nettoyer les anciens backups (garder 7 derniers)
+./migrate_database.sh → Option 9
+
+# Créer un backup avant mise à jour
+./migrate_database.sh → Option 1
+
+
+📚 DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Pour plus d'informations, consulter :
+
+1. README_MIGRATION.md
+   → Guide complet de migration
+   → Exemples pour chaque service cloud
+   → Résolution de problèmes
+
+2. .env.database.example
+   → Configurations pour 10+ environnements
+   → Paramètres de sécurité
+   → Optimisation des performances
+
+3. database_structure.txt
+   → Structure détaillée de la base
+   → Liste complète des tables
+   → Tailles et statistiques
+
+
+💡 CONSEILS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Toujours tester la migration sur un environnement de test
+✓ Faire un backup AVANT toute migration
+✓ Vérifier les migrations Django après import :
+  python manage.py showmigrations
+  python manage.py migrate --fake-initial
+
+✓ Après migration, tester :
+  • Connexion à la base
+  • Login utilisateur
+  • Création d'enregistrements
+  • API endpoints
+
+✓ Surveiller les performances après migration
+✓ Activer les backups automatiques en production
+
+
+🆘 SUPPORT
+═══════════════════════════════════════════════════════════════════════════════
+
+En cas de problème :
+
+1. Vérifier les logs PostgreSQL : /var/log/postgresql/
+2. Vérifier les logs Django : /tmp/django.log
+3. Tester la connexion : psql -h host -U user -d database
+4. Vérifier le firewall : telnet host 5432
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Créé le : 29 octobre 2025
+Projet  : Mandjelet - Prestation Service
+Version : 1.0.0
+Django  : 4.2.7
+PostgreSQL : 12+
+
+═══════════════════════════════════════════════════════════════════════════════

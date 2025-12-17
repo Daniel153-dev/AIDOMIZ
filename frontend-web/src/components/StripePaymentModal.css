@@ -1,0 +1,326 @@
+/* === STRIPE MODAL OVERLAY === */
+.stripe-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* === STRIPE MODAL CONTENT === */
+.stripe-modal-content {
+  background: linear-gradient(135deg, #2A2A2A 0%, #252525 100%);
+  border-radius: 16px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid #3A3A3A;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* === STRIPE PAYMENT FORM === */
+.stripe-payment-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* === HEADER === */
+.stripe-payment-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border-bottom: 1px solid #3A3A3A;
+}
+
+.stripe-payment-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 191, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #00BFFF;
+}
+
+.stripe-payment-title-section {
+  flex: 1;
+}
+
+.stripe-payment-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 4px 0;
+}
+
+.stripe-payment-subtitle {
+  font-size: 14px;
+  color: #00BFFF;
+  margin: 0;
+  font-weight: 600;
+}
+
+.stripe-close-button {
+  background: transparent;
+  border: none;
+  color: #B0B0B0;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stripe-close-button:hover:not(:disabled) {
+  background: #3A3A3A;
+  color: #FFFFFF;
+}
+
+.stripe-close-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* === BODY === */
+.stripe-payment-body {
+  padding: 24px;
+}
+
+.stripe-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(42, 42, 42, 0.95);
+  z-index: 10;
+  gap: 16px;
+  border-radius: 8px;
+}
+
+.stripe-loading-overlay p {
+  font-size: 14px;
+  color: #B0B0B0;
+  margin: 0;
+}
+
+.stripe-loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 16px;
+}
+
+.stripe-loading-container p {
+  font-size: 14px;
+  color: #B0B0B0;
+  margin: 0;
+}
+
+.stripe-security-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(40, 167, 69, 0.1);
+  border: 1px solid rgba(40, 167, 69, 0.3);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  color: #28a745;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* === STRIPE ELEMENTS CONTAINER === */
+.stripe-payment-body form {
+  margin-top: 24px;
+}
+
+/* === SUBMIT BUTTON === */
+.stripe-submit-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  background: linear-gradient(135deg, #00BFFF 0%, #0099CC 100%);
+  border: none;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 24px;
+  box-shadow: 0 4px 16px rgba(0, 191, 255, 0.4);
+}
+
+.stripe-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 191, 255, 0.6);
+}
+
+.stripe-submit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.stripe-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.stripe-submit-button-processing {
+  background: linear-gradient(135deg, #4A4A4A 0%, #3A3A3A 100%);
+  box-shadow: none;
+}
+
+/* === SPINNER === */
+.stripe-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #FFFFFF;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* === FOOTER TEXT === */
+.stripe-footer-text {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.stripe-footer-text p {
+  font-size: 12px;
+  color: #808080;
+  margin: 4px 0;
+}
+
+.stripe-footer-text p:first-child {
+  color: #B0B0B0;
+  font-weight: 500;
+}
+
+/* === SCROLLBAR === */
+.stripe-modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.stripe-modal-content::-webkit-scrollbar-track {
+  background: #1C1C1C;
+}
+
+.stripe-modal-content::-webkit-scrollbar-thumb {
+  background: #3A3A3A;
+  border-radius: 4px;
+}
+
+.stripe-modal-content::-webkit-scrollbar-thumb:hover {
+  background: #4A4A4A;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .stripe-modal-content {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 16px 16px 0 0;
+    max-height: 85vh;
+  }
+
+  .stripe-payment-header {
+    padding: 20px;
+  }
+
+  .stripe-payment-body {
+    padding: 20px;
+  }
+
+  .stripe-payment-title {
+    font-size: 18px;
+  }
+
+  .stripe-submit-button {
+    padding: 14px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stripe-modal-overlay {
+    padding: 0;
+  }
+
+  .stripe-modal-content {
+    border-radius: 12px 12px 0 0;
+  }
+
+  .stripe-payment-header {
+    padding: 16px;
+  }
+
+  .stripe-payment-body {
+    padding: 16px;
+  }
+
+  .stripe-payment-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .stripe-payment-title {
+    font-size: 16px;
+  }
+
+  .stripe-payment-subtitle {
+    font-size: 13px;
+  }
+}

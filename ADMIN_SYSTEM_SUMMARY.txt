@@ -1,0 +1,182 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║            🛡️  SYSTÈME D'ADMINISTRATION DES CONVERSATIONS                     ║
+║                        Prestation Service Mobile App                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📊 FLUX D'UTILISATION
+═══════════════════════════════════════════════════════════════════════════════
+
+1️⃣  PROFIL (Admin uniquement)
+    │
+    ├─► 🔵 Bouton "Gérer les conversations"
+    │   └─► Visible si is_staff = true
+    │
+    ↓
+
+2️⃣  ÉCRAN: Liste des utilisateurs avec conversations
+    │   Route: AdminConversations
+    │   Endpoint: GET /api/v1/auth/admin/users-with-conversations/
+    │
+    ├─► 👤 Utilisateur 1 (5 conversations)
+    ├─► 👤 Utilisateur 2 (3 conversations)  ◄── CLIC
+    └─► 👤 Utilisateur 3 (8 conversations)
+    │
+    ↓
+
+3️⃣  ÉCRAN: Conversations de l'utilisateur sélectionné
+    │   Route: AdminConversationsUtilisateur
+    │   Endpoint: GET /api/v1/auth/admin/user-conversations/{userId}/
+    │
+    ├─► 💬 Conversation avec Marie (12 messages)
+    ├─► 💬 Conversation avec Paul (8 messages)  ◄── CLIC
+    └─► 💬 Conversation avec Sophie (5 messages)
+    │
+    ↓
+
+4️⃣  ÉCRAN: Messages de la conversation (LECTURE SEULE)
+    │   Route: AdminVoirConversation
+    │   Endpoint: GET /api/v1/auth/admin/conversation-messages/{convId}/
+    │
+    ├─► 📝 Message 1: "Bonjour..."
+    ├─► 📝 Message 2: "Je suis intéressé..."
+    └─► 📝 Message 3: "Merci..."
+    │
+    └─► ⚠️  AUCUNE POSSIBILITÉ D'ENVOYER
+
+
+═══════════════════════════════════════════════════════════════════════════════
+📦 FICHIERS CRÉÉS/MODIFIÉS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ FRONTEND (React Native / TypeScript)
+   ├─ screens/EcranProfil.tsx                           [MODIFIÉ]
+   │  └─ Ajout bouton admin avec badge
+   │
+   ├─ screens/EcranAdminConversations.tsx               [CRÉÉ]
+   │  └─ Liste utilisateurs avec conversations
+   │
+   ├─ screens/EcranAdminConversationsUtilisateur.tsx    [CRÉÉ]
+   │  └─ Liste conversations d'un utilisateur
+   │
+   ├─ screens/EcranAdminVoirConversation.tsx            [CRÉÉ]
+   │  └─ Messages en lecture seule
+   │
+   ├─ navigation/AppNavigator.tsx                       [MODIFIÉ]
+   │  └─ Ajout des 3 nouvelles routes
+   │
+   └─ types/index.ts                                    [MODIFIÉ]
+      └─ Ajout des types AdminConversations, etc.
+
+✅ BACKEND (Django / Python)
+   ├─ comptes/views.py                                  [MODIFIÉ]
+   │  ├─ admin_users_with_conversations()      is_staff check
+   │  ├─ admin_user_conversations()            is_staff check
+   │  └─ admin_conversation_messages()         is_staff check
+   │
+   ├─ comptes/serializers.py                            [MODIFIÉ]
+   │  └─ UserSerializer: ajout champ 'is_staff'
+   │
+   ├─ comptes/urls.py                                   [DÉJÀ OK]
+   │  └─ Routes admin/* déjà configurées
+   │
+   └─ create_admin.sql                                  [CRÉÉ]
+      └─ Script SQL pour créer un admin
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🔒 SÉCURITÉ
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Authentification Bearer Token obligatoire
+✓ Vérification is_staff = true à chaque endpoint
+✓ Retour 403 Forbidden si non-admin
+✓ AUCUN endpoint POST/PUT/DELETE pour admins
+✓ Interface mobile = lecture seule stricte
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🎨 DESIGN VISUEL
+═══════════════════════════════════════════════════════════════════════════════
+
+Bouton Admin (EcranProfil):
+┌──────────────────────────────────────────────────┐
+│ 🛡️  Mode Administrateur                          │
+├──────────────────────────────────────────────────┤
+│  ┌────┐                                          │
+│  │ 💬 │  Gérer les conversations          →     │
+│  └────┘  Voir toutes les conversations           │
+│           des utilisateurs                        │
+└──────────────────────────────────────────────────┘
+
+Bannière Lecture Seule:
+┌──────────────────────────────────────────────────┐
+│ 🔒 Mode lecture seule - Vous ne pouvez pas      │
+│    envoyer de messages                           │
+└──────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+⚙️  COMMANDES D'INSTALLATION
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Créer un administrateur:
+   $ cd backend
+   $ psql -U postgres -d prestation_db
+   postgres=# UPDATE auth_utilisateur SET is_staff = TRUE, is_superuser = TRUE 
+              WHERE email = 'prestation237@gmail.com';
+
+2. Vérifier:
+   postgres=# SELECT email, is_staff FROM auth_utilisateur WHERE is_staff = TRUE;
+
+3. Redémarrer le backend:
+   $ python3 manage.py runserver 0.0.0.0:8000
+
+
+═══════════════════════════════════════════════════════════════════════════════
+📱 TEST SUR MOBILE
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Connectez-vous avec prestation237@gmail.com
+2. Allez dans l'onglet "Profil"
+3. Vérifiez que le bouton "Gérer les conversations" apparaît
+4. Cliquez dessus → Liste des utilisateurs
+5. Cliquez sur un utilisateur → Ses conversations
+6. Cliquez sur une conversation → Messages
+7. Vérifiez qu'il n'y a PAS de champ d'envoi de message
+
+
+═══════════════════════════════════════════════════════════════════════════════
+✅ CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+Backend:
+  ☑ SQL: Utilisateur défini comme admin (is_staff = true)
+  ☑ API: Endpoints admin configurés
+  ☑ API: Vérifications is_staff implémentées
+  ☑ Serializer: Champ is_staff exposé
+
+Frontend:
+  ☑ EcranProfil: Bouton admin visible
+  ☑ EcranAdminConversations: Liste utilisateurs
+  ☑ EcranAdminConversationsUtilisateur: Liste conversations
+  ☑ EcranAdminVoirConversation: Messages lecture seule
+  ☑ AppNavigator: 3 nouvelles routes ajoutées
+  ☑ Types: Paramètres de navigation définis
+
+Design:
+  ☑ Couleur bleue #00BFFF conservée
+  ☑ Barre de navigation moderne arrondie
+  ☑ Badge "Mode Administrateur"
+  ☑ Bannière "Lecture seule" jaune
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 RÉSUMÉ EN 1 PHRASE
+═══════════════════════════════════════════════════════════════════════════════
+
+Les administrateurs (is_staff=true) peuvent voir toutes les conversations de
+tous les utilisateurs en mode LECTURE SEULE via 3 écrans dédiés accessibles
+depuis un bouton spécial dans leur profil.
+
+
+═══════════════════════════════════════════════════════════════════════════════

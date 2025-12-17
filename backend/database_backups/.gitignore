@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════
+# .gitignore pour le dossier database_backups
+# ═══════════════════════════════════════════════════════════
+
+# Fichiers SQL (contiennent des données sensibles)
+*.sql
+*.sql.gz
+*.sql.zip
+*.sql.tar.gz
+*.sql.gpg
+
+# Fichiers de backup PostgreSQL
+*.dump
+*.backup
+*.bak
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.log
+
+# Fichiers chiffrés
+*.enc
+*.encrypted
+
+# NE PAS IGNORER les fichiers de documentation
+!README_MIGRATION.md
+!QUICKSTART.txt
+!.env.database.example
+!migrate_database.sh
+!database_structure.txt
+
+# Dossiers temporaires
+temp/
+tmp/
+backup_temp/

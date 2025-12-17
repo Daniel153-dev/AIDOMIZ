@@ -1,0 +1,251 @@
+═══════════════════════════════════════════════════════════
+STRUCTURE DE LA BASE DE DONNÉES - PRESTATION SERVICE
+Date: 29 octobre 2025
+═══════════════════════════════════════════════════════════
+
+📋 LISTE DES TABLES
+
+                          List of relations
+ Schema |                  Name                   | Type  |  Owner   
+--------+-----------------------------------------+-------+----------
+ public | auth_group                              | table | postgres
+ public | auth_group_permissions                  | table | postgres
+ public | auth_permission                         | table | postgres
+ public | avis                                    | table | postgres
+ public | bookings                                | table | postgres
+ public | categories_services                     | table | postgres
+ public | conversations                           | table | postgres
+ public | disponibilites                          | table | postgres
+ public | disponibilites_speciales                | table | postgres
+ public | django_admin_log                        | table | postgres
+ public | django_content_type                     | table | postgres
+ public | django_migrations                       | table | postgres
+ public | django_session                          | table | postgres
+ public | documents_verification                  | table | postgres
+ public | historique_statuts_reservations         | table | postgres
+ public | logs_notifications                      | table | postgres
+ public | messages                                | table | postgres
+ public | messages_reservations                   | table | postgres
+ public | methodes_paiement                       | table | postgres
+ public | modeles_notifications                   | table | postgres
+ public | notifications                           | table | postgres
+ public | options_reservations                    | table | postgres
+ public | options_services                        | table | postgres
+ public | portefeuilles                           | table | postgres
+ public | preferences_notifications               | table | postgres
+ public | produits                                | table | postgres
+ public | profils_prestataires                    | table | postgres
+ public | profils_prestataires_service_categories | table | postgres
+ public | remboursements                          | table | postgres
+ public | reservations                            | table | postgres
+ public | services                                | table | postgres
+ public | services_prestataires                   | table | postgres
+ public | signalements_avis                       | table | postgres
+ public | tokens_appareils                        | table | postgres
+ public | transactions_paiement                   | table | postgres
+ public | transactions_portefeuilles              | table | postgres
+ public | utilisateurs                            | table | postgres
+ public | utilisateurs_groups                     | table | postgres
+ public | utilisateurs_user_permissions           | table | postgres
+ public | votes_utilite_avis                      | table | postgres
+(40 rows)
+
+
+💾 TAILLE DE LA BASE
+
+ database_size 
+---------------
+ 12 MB
+(1 row)
+
+
+📊 TABLES ET LEURS TAILLES
+
+                   table_name                   | total_size 
+------------------------------------------------+------------
+ public.auth_permission                         | 88 kB
+ public.conversations                           | 72 kB
+ public.profils_prestataires_service_categories | 72 kB
+ public.remboursements                          | 64 kB
+ public.messages                                | 64 kB
+ public.bookings                                | 64 kB
+ public.utilisateurs                            | 64 kB
+ public.reservations                            | 56 kB
+ public.profils_prestataires                    | 48 kB
+ public.signalements_avis                       | 48 kB
+ public.transactions_paiement                   | 48 kB
+ public.tokens_appareils                        | 40 kB
+ public.produits                                | 40 kB
+ public.django_content_type                     | 40 kB
+ public.services_prestataires                   | 40 kB
+ public.avis                                    | 40 kB
+ public.django_admin_log                        | 32 kB
+ public.documents_verification                  | 32 kB
+ public.options_reservations                    | 32 kB
+ public.utilisateurs_groups                     | 32 kB
+ public.django_migrations                       | 32 kB
+ public.categories_services                     | 32 kB
+ public.django_session                          | 32 kB
+ public.historique_statuts_reservations         | 32 kB
+ public.votes_utilite_avis                      | 32 kB
+ public.modeles_notifications                   | 32 kB
+ public.messages_reservations                   | 32 kB
+ public.auth_group_permissions                  | 32 kB
+ public.utilisateurs_user_permissions           | 32 kB
+ public.transactions_portefeuilles              | 24 kB
+ public.auth_group                              | 24 kB
+ public.disponibilites                          | 24 kB
+ public.services                                | 24 kB
+ public.options_services                        | 24 kB
+ public.notifications                           | 24 kB
+ public.logs_notifications                      | 24 kB
+ public.disponibilites_speciales                | 24 kB
+ public.preferences_notifications               | 16 kB
+ public.portefeuilles                           | 16 kB
+ public.methodes_paiement                       | 16 kB
+(40 rows)
+
+
+🔑 LISTE DES INDEX
+
+                                                           List of relations
+ Schema |                              Name                               | Type  |  Owner   |                  Table                  
+--------+-----------------------------------------------------------------+-------+----------+-----------------------------------------
+ public | auth_group_name_a6ea08ec_like                                   | index | postgres | auth_group
+ public | auth_group_name_key                                             | index | postgres | auth_group
+ public | auth_group_permissions_group_id_b120cbf9                        | index | postgres | auth_group_permissions
+ public | auth_group_permissions_group_id_permission_id_0cd325b0_uniq     | index | postgres | auth_group_permissions
+ public | auth_group_permissions_permission_id_84c5c92e                   | index | postgres | auth_group_permissions
+ public | auth_group_permissions_pkey                                     | index | postgres | auth_group_permissions
+ public | auth_group_pkey                                                 | index | postgres | auth_group
+ public | auth_permission_content_type_id_2f476e4b                        | index | postgres | auth_permission
+ public | auth_permission_content_type_id_codename_01ab375a_uniq          | index | postgres | auth_permission
+ public | auth_permission_pkey                                            | index | postgres | auth_permission
+ public | avis_review_booking_id_key                                      | index | postgres | avis
+ public | avis_review_pkey                                                | index | postgres | avis
+ public | avis_review_prestataire_id_e17c6650                             | index | postgres | avis
+ public | avis_review_reviewer_id_30a8033e                                | index | postgres | avis
+ public | avis_reviewhelpful_pkey                                         | index | postgres | votes_utilite_avis
+ public | avis_reviewhelpful_review_id_37865cc5                           | index | postgres | votes_utilite_avis
+ public | avis_reviewhelpful_review_id_user_id_97b8f6fe_uniq              | index | postgres | votes_utilite_avis
+ public | avis_reviewhelpful_user_id_7b04c1ca                             | index | postgres | votes_utilite_avis
+ public | avis_reviewreport_pkey                                          | index | postgres | signalements_avis
+ public | avis_reviewreport_reporter_id_22ef87a4                          | index | postgres | signalements_avis
+ public | avis_reviewreport_resolved_by_id_735e1b03                       | index | postgres | signalements_avis
+ public | avis_reviewreport_review_id_691b4a4b                            | index | postgres | signalements_avis
+ public | avis_reviewreport_review_id_reporter_id_06970a71_uniq           | index | postgres | signalements_avis
+ public | bookings_client_id_89ca745f                                     | index | postgres | bookings
+ public | bookings_pkey                                                   | index | postgres | bookings
+ public | bookings_provider_id_19f135f8                                   | index | postgres | bookings
+ public | comptes_availability_pkey                                       | index | postgres | disponibilites
+ public | comptes_availability_prestataire_id_9ca2489b                    | index | postgres | disponibilites
+ public | comptes_availability_prestataire_id_day_of_we_e0539a4d_uniq     | index | postgres | disponibilites
+ public | comptes_documentverifica_prestataire_id_document__59e6037a_uniq | index | postgres | documents_verification
+ public | comptes_documentverification_pkey                               | index | postgres | documents_verification
+ public | comptes_documentverification_prestataire_id_d7769fbc            | index | postgres | documents_verification
+ public | comptes_prestataireprofile_pkey                                 | index | postgres | profils_prestataires
+ public | comptes_prestataireprofile_user_id_key                          | index | postgres | profils_prestataires
+ public | comptes_specialavailability_pkey                                | index | postgres | disponibilites_speciales
+ public | comptes_specialavailability_prestataire_id_07442f4b             | index | postgres | disponibilites_speciales
+ public | comptes_specialavailability_prestataire_id_date_813649e0_uniq   | index | postgres | disponibilites_speciales
+ public | comptes_user_groups_group_id_f7d42549                           | index | postgres | utilisateurs_groups
+ public | comptes_user_groups_pkey                                        | index | postgres | utilisateurs_groups
+ public | comptes_user_groups_user_id_c3274c32                            | index | postgres | utilisateurs_groups
+ public | comptes_user_groups_user_id_group_id_dba68309_uniq              | index | postgres | utilisateurs_groups
+ public | comptes_user_pkey                                               | index | postgres | utilisateurs
+ public | comptes_user_user_permis_user_id_permission_id_9d567849_uniq    | index | postgres | utilisateurs_user_permissions
+ public | comptes_user_user_permissions_permission_id_645d7b6a            | index | postgres | utilisateurs_user_permissions
+ public | comptes_user_user_permissions_pkey                              | index | postgres | utilisateurs_user_permissions
+ public | comptes_user_user_permissions_user_id_7dc98110                  | index | postgres | utilisateurs_user_permissions
+ public | comptes_user_username_fa3569df_like                             | index | postgres | utilisateurs
+ public | comptes_user_username_key                                       | index | postgres | utilisateurs
+ public | conversations_participant1_id_69e46049                          | index | postgres | conversations
+ public | conversations_participant1_id_participant2_id_c074ea1b_uniq     | index | postgres | conversations
+ public | conversations_participant2_id_47f7c9cf                          | index | postgres | conversations
+ public | conversations_pkey                                              | index | postgres | conversations
+ public | django_admin_log_content_type_id_c4bce8eb                       | index | postgres | django_admin_log
+ public | django_admin_log_pkey                                           | index | postgres | django_admin_log
+ public | django_admin_log_user_id_c564eba6                               | index | postgres | django_admin_log
+ public | django_content_type_app_label_model_76bd3d3b_uniq               | index | postgres | django_content_type
+ public | django_content_type_pkey                                        | index | postgres | django_content_type
+ public | django_migrations_pkey                                          | index | postgres | django_migrations
+ public | django_session_expire_date_a5c62663                             | index | postgres | django_session
+ public | django_session_pkey                                             | index | postgres | django_session
+ public | django_session_session_key_c0390e0f_like                        | index | postgres | django_session
+ public | messages_conversation_id_5ef638db                               | index | postgres | messages
+ public | messages_pkey                                                   | index | postgres | messages
+ public | messages_sender_id_dc5a0bbd                                     | index | postgres | messages
+ public | notifications_devicetoken_pkey                                  | index | postgres | tokens_appareils
+ public | notifications_devicetoken_token_d98ecc13_like                   | index | postgres | tokens_appareils
+ public | notifications_devicetoken_token_key                             | index | postgres | tokens_appareils
+ public | notifications_devicetoken_user_id_31bb415d                      | index | postgres | tokens_appareils
+ public | notifications_devicetoken_user_id_token_d24e79f3_uniq           | index | postgres | tokens_appareils
+ public | notifications_notificati_notification_type_4d432073_like        | index | postgres | modeles_notifications
+ public | notifications_notification_pkey                                 | index | postgres | notifications
+ public | notifications_notification_user_id_b5e8c0ff                     | index | postgres | notifications
+ public | notifications_notificationlog_notification_id_084417a8          | index | postgres | logs_notifications
+ public | notifications_notificationlog_pkey                              | index | postgres | logs_notifications
+ public | notifications_notificationpreference_pkey                       | index | postgres | preferences_notifications
+ public | notifications_notificationpreference_user_id_key                | index | postgres | preferences_notifications
+ public | notifications_notificationtemplate_notification_type_key        | index | postgres | modeles_notifications
+ public | notifications_notificationtemplate_pkey                         | index | postgres | modeles_notifications
+ public | paiements_paymentmethod_pkey                                    | index | postgres | methodes_paiement
+ public | paiements_paymentmethod_user_id_34855a8a                        | index | postgres | methodes_paiement
+ public | paiements_paymenttransaction_booking_id_94354b08                | index | postgres | transactions_paiement
+ public | paiements_paymenttransaction_payment_method_id_8cced3e9         | index | postgres | transactions_paiement
+ public | paiements_paymenttransaction_pkey                               | index | postgres | transactions_paiement
+ public | paiements_paymenttransaction_transaction_id_9c80b4a7_like       | index | postgres | transactions_paiement
+ public | paiements_paymenttransaction_transaction_id_key                 | index | postgres | transactions_paiement
+ public | paiements_refund_approved_by_id_58f70ead                        | index | postgres | remboursements
+ public | paiements_refund_booking_id_10fb612d                            | index | postgres | remboursements
+ public | paiements_refund_original_transaction_id_9c2d91b5               | index | postgres | remboursements
+ public | paiements_refund_pkey                                           | index | postgres | remboursements
+ public | paiements_refund_refund_id_86a1a8e8_like                        | index | postgres | remboursements
+ public | paiements_refund_refund_id_key                                  | index | postgres | remboursements
+ public | paiements_refund_requested_by_id_2055ac75                       | index | postgres | remboursements
+ public | paiements_wallet_pkey                                           | index | postgres | portefeuilles
+ public | paiements_wallet_user_id_key                                    | index | postgres | portefeuilles
+ public | paiements_wallettransaction_pkey                                | index | postgres | transactions_portefeuilles
+ public | paiements_wallettransaction_reference_transaction_id_c826327b   | index | postgres | transactions_portefeuilles
+ public | paiements_wallettransaction_wallet_id_02583e37                  | index | postgres | transactions_portefeuilles
+ public | prestations_prestataires_prestataire_id_service_i_b3eb0d06_uniq | index | postgres | services_prestataires
+ public | prestations_prestataireservice_pkey                             | index | postgres | services_prestataires
+ public | prestations_prestataireservice_prestataire_id_44d48cd6          | index | postgres | services_prestataires
+ public | prestations_prestataireservice_service_id_0c8945d7              | index | postgres | services_prestataires
+ public | prestations_service_category_id_c68fda2d                        | index | postgres | services
+ public | prestations_service_pkey                                        | index | postgres | services
+ public | prestations_servicecategory_pkey                                | index | postgres | categories_services
+ public | prestations_serviceoption_pkey                                  | index | postgres | options_services
+ public | prestations_serviceoption_service_id_cdc7850e                   | index | postgres | options_services
+ public | produits_pkey                                                   | index | postgres | produits
+ public | produits_user_id_c67030df                                       | index | postgres | produits
+ public | profils_prestataires_ser_prestataireprofile_id_se_947c936d_uniq | index | postgres | profils_prestataires_service_categories
+ public | profils_prestataires_servi_prestataireprofile_id_c94445fd       | index | postgres | profils_prestataires_service_categories
+ public | profils_prestataires_servi_servicecategory_id_754164d6          | index | postgres | profils_prestataires_service_categories
+ public | profils_prestataires_service_categories_pkey                    | index | postgres | profils_prestataires_service_categories
+ public | reservations_booking_booking_reference_1ed45b51_like            | index | postgres | reservations
+ public | reservations_booking_booking_reference_key                      | index | postgres | reservations
+ public | reservations_booking_client_id_98aee481                         | index | postgres | reservations
+ public | reservations_booking_pkey                                       | index | postgres | reservations
+ public | reservations_booking_prestataire_id_eff6df69                    | index | postgres | reservations
+ public | reservations_booking_service_id_be706f0d                        | index | postgres | reservations
+ public | reservations_bookingmessage_booking_id_7aa0d395                 | index | postgres | messages_reservations
+ public | reservations_bookingmessage_pkey                                | index | postgres | messages_reservations
+ public | reservations_bookingmessage_sender_id_ced6d04c                  | index | postgres | messages_reservations
+ public | reservations_bookingopti_booking_id_service_optio_c3de849f_uniq | index | postgres | options_reservations
+ public | reservations_bookingoption_booking_id_d870eec1                  | index | postgres | options_reservations
+ public | reservations_bookingoption_pkey                                 | index | postgres | options_reservations
+ public | reservations_bookingoption_service_option_id_c6f06fde           | index | postgres | options_reservations
+ public | reservations_bookingstatushistory_booking_id_1d4f4e2c           | index | postgres | historique_statuts_reservations
+ public | reservations_bookingstatushistory_changed_by_id_9c8327fe        | index | postgres | historique_statuts_reservations
+ public | reservations_bookingstatushistory_pkey                          | index | postgres | historique_statuts_reservations
+(128 rows)
+
+
+📈 STATISTIQUES
+
+ total_tables 
+--------------
+           40
+(1 row)
+
